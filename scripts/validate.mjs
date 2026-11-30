@@ -6,6 +6,7 @@ const ROOT = process.cwd();
 const EXPECTED_FILES = [
   ".mcp.json",
   "mcp.json",
+  "mcp_config.json",
   "plugin.json",
   ".claude-plugin/plugin.json",
   ".claude-plugin/marketplace.json",
@@ -159,6 +160,7 @@ async function validateManifests() {
   const claudeMarketplace = await readJson(".claude-plugin/marketplace.json");
   const mcp = await readJson("mcp.json");
   const dotMcp = await readJson(".mcp.json");
+  const antigravityMcp = await readJson("mcp_config.json");
   const packageVersion = pkg?.version;
 
   if (!/^\d+\.\d+\.\d+$/.test(packageVersion ?? "")) {
@@ -210,6 +212,12 @@ async function validateManifests() {
     if (server?.type !== transport || server?.url !== "https://mcp.pandasuite.com/mcp") {
       fail(`${file}: unexpected PandaSuite MCP server config`);
     }
+  }
+
+  // Antigravity ignores mcp.json and .mcp.json: it loads a plugin's MCP servers
+  // from mcp_config.json, which names the remote endpoint serverUrl.
+  if (antigravityMcp?.mcpServers?.pandasuite?.serverUrl !== "https://mcp.pandasuite.com/mcp") {
+    fail("mcp_config.json: unexpected PandaSuite MCP server config");
   }
 
   const agentsPlugin = agentsMarketplace?.plugins?.[0];
