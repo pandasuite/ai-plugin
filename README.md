@@ -27,7 +27,8 @@ Works in Claude Code, Codex, Cursor, Antigravity, and Gemini CLI. Sign-in is OAu
 **Antigravity**
 - CLI: `agy plugin install https://github.com/pandasuite/ai-plugin` — installs the skills and the MCP together.
 - IDE: add the plugin from the **Customizations** page.
-- OAuth runs on first use — ask the agent about your project and it'll prompt.
+- Antigravity loads the MCP from `mcp_config.json`, not `mcp.json`.
+- Sign in: open `/plugin`, expand **pandasuite** under Installed, and choose **Sign in**.
 
 **Codex**
 - `codex plugin marketplace add pandasuite/ai-plugin`, then `codex plugin add pandasuite@pandasuite` (or run `codex` and use `/plugins`).
