@@ -1,21 +1,25 @@
 ---
 name: runtime-viewer-inspection
-description: Use when a published PandaSuite viewer behaves differently from what Studio says it should — a suspected bug, or a tap, navigation, timer, or binding that fires wrong or not at all — and reading the project (getting-started) hasn't explained why. It's the escalation after Studio, not a first look: how to build something, whether it's supported, or how a layout is designed stay in Studio and the docs (docs-how-to).
+description: Use when a published PandaSuite viewer behaves differently from what Studio says it should — a suspected bug, or a tap, navigation, timer, or binding that fires wrong or not at all — and neither reading the project (getting-started) nor playing it with the `view` tool has explained why. It's the escalation after Studio and `view`, not a first look: how to build something, whether it's supported, or how a layout is designed stay in Studio and the docs (docs-how-to).
 ---
 
 # Inspecting a published viewer at runtime
 
-Studio tells you what a project is **configured** to do. The published **viewer** is the only place to see what it *actually does* once screens render, timers run, and gestures fire. This skill is for the gap between the two — and only that gap. Driving the live viewer is slow and costly: reach for it when the configuration can't explain what you're seeing, not before.
+Studio tells you what a project is **configured** to do. Playing it, in `view` or in the published **viewer**, is the only way to see what it *actually does* once screens render, timers run, and gestures fire. This skill is for the gap between what is configured and what plays — and only that gap. Driving the live viewer is slow and costly: reach for it when neither the configuration nor a play in `view` explains what you're seeing, not before.
 
 ## Read Studio first — it usually answers
 
 `openProject`, `describe`, `execute` (getting-started) tell you what's configured faster and more reliably than any runtime probe. Most questions end here: how something is built, whether a feature is supported, why a layout looks the way it does — that's Studio and the docs (docs-how-to), not the viewer.
 
-Open the viewer only once Studio has run and still can't account for the behavior — the app diverges from its configuration, or a gesture, timer, binding, or condition misbehaves live in a way you can't read off the setup. If the config explains it, stop there.
+Open the viewer only once reading the project and playing it in `view` still can't account for the behavior — the app diverges from its configuration, or a gesture, timer, binding, or condition misbehaves live in a way you can't read off the setup. If the config explains it, stop there.
+
+## Play it in `view` first
+
+The MCP's `view` tool plays the project as Studio's Play does, unsaved draft included, with nothing to save or publish; its description says what it tells, and `describe({ names: ["view"] })` how to use it. Open the viewer only for what `view` cannot show: what a link itself serves, or content from a host outside PandaSuite's domains (`view.logs().blocked` names it). What only a native app does is out of reach of both: say so.
 
 ## Find the viewer
 
-The published viewer lives at `https://viewer.pandasuite.com/{shortId}`. Customers usually paste such a URL — open it directly. Otherwise get the `shortId` from `listPublications` (one per publication).
+The viewer lives at `https://viewer.pandasuite.com/{shortId}`. Customers usually paste such a URL — open it directly. Otherwise get the `shortId` from `listPublications` (one per publication). A project's link plays its last saved state, never the unsaved draft; an app's link (a channel's `shortId`) plays what was last published.
 
 Add `?debug` to make the viewer narrate itself to the console:
 

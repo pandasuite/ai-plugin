@@ -1,6 +1,6 @@
 # PandaSuite Studio (MCP)
 
-PandaSuite Studio is a no-code platform for interactive apps. This MCP reads a Studio project; writes are separate tools (`edit`, then `save`).
+PandaSuite Studio is a no-code platform for interactive apps. This MCP reads a Studio project (`execute`) and plays it (`view`); writes are separate tools: `edit` writes into the project's shared draft, `save` commits it.
 
 Use this flow (each is a separate `pandasuite` MCP tool call):
 

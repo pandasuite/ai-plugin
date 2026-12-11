@@ -5,7 +5,7 @@ description: Use when reading the user's own Studio project would ground your an
 
 # Operating the PandaSuite MCP
 
-This MCP exposes a PandaSuite Studio *project* — screens, units, states, bindings, actions, resources. Reading goes through `execute`, which never modifies anything; writing goes through separate tools (`edit`, then `save`), each describing its own use. To explain what you find in the user's own terms, see the understanding-projects skill.
+This MCP exposes a PandaSuite Studio *project* — screens, units, states, bindings, actions, resources. Reading goes through `execute`, which never modifies anything; playing the project, as Studio's Play does, goes through `view`; writing goes through separate tools, each describing its own use: `edit` writes into the project's shared draft, `save` commits it. To explain what you find in the user's own terms, see the understanding-projects skill.
 
 ## The flow
 
