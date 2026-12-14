@@ -1,7 +1,7 @@
 {
   "name": "pandasuite",
   "version": "0.5.2",
-  "description": "Explore and understand PandaSuite Studio projects from Gemini CLI.",
+  "description": "Build and edit interactive experiences in PandaSuite by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
   "mcpServers": {
     "pandasuite": {
       "command": "npx",

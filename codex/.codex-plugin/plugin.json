@@ -1,7 +1,7 @@
 {
   "name": "pandasuite",
   "version": "0.5.2",
-  "description": "Explore and understand PandaSuite Studio projects — screens, units, structure, and state.",
+  "description": "Build and edit interactive experiences in PandaSuite by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
   "author": {
     "name": "PandaSuite",
     "url": "https://pandasuite.com"
@@ -11,17 +11,16 @@
   "license": "MIT",
   "keywords": [
     "pandasuite",
-    "no-code",
     "studio",
-    "app-builder",
-    "interactive"
+    "interactive",
+    "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "PandaSuite",
-    "shortDescription": "Explore PandaSuite Studio projects",
-    "longDescription": "Connect an AI agent to your PandaSuite Studio project: list screens, inspect units and containers, understand structure and state.",
+    "shortDescription": "Build interactive experiences",
+    "longDescription": "PandaSuite is software for building custom interactive apps and experiences, from museum exhibits to trade show presentations, and delivering them on the web, mobile and kiosks, even offline.\n\nThink of it as a creative construction set. Connected to your PandaSuite account, your agent combines the same interactive components you use in PandaSuite Studio, right in your projects. You say what you want in your own words.\n\nStart from nothing. Describe a visitor guide for a museum, a touchscreen for a trade show stand, or a product catalog for a sales team, and the agent creates the project, blank or from a PandaSuite template. Then it builds it with you screen by screen: your texts and media, components from the catalog, what happens on each tap, the data behind a list.\n\nOr start from a project you already have. Ask how a screen works or why an audio does not play. Ask for a change, such as a new language, a countdown in a classroom game, or ten more products in a catalog.\n\nWhere your assistant can display apps, Studio opens beside the conversation, on your project, and you watch the changes arrive as the agent makes them. They stay in a draft until you save. Once saved, preview the project on any device with its link or the PandaSuite Viewer app. A published app keeps its version until it is published again. What the agent builds is a regular PandaSuite project: open it in Studio and rework it by hand.\n\nUnsure how to do something? The agent searches the PandaSuite documentation, cites the page, and applies the answer in your project.\n\nFor designers, educators and trainers, marketers, project managers, and museum teams.",
     "developerName": "PandaSuite",
     "category": "Productivity",
     "capabilities": [
@@ -29,12 +28,12 @@
       "Write"
     ],
     "websiteURL": "https://pandasuite.com",
-    "privacyPolicyURL": "https://www.iubenda.com/privacy-policy/47093119",
-    "termsOfServiceURL": "https://www.iubenda.com/terms-and-conditions/47093119",
+    "privacyPolicyURL": "https://pandasuite.com/privacy",
+    "termsOfServiceURL": "https://pandasuite.com/terms",
     "defaultPrompt": [
-      "List the screens in my PandaSuite project",
-      "Describe the structure of this screen",
-      "What units are on the home screen?"
+      "Create a visitor guide for our museum, for phones: a home screen, one screen per room, and a map that opens each room.",
+      "Add Spanish to my visitor guide and translate the texts.",
+      "The audio on the garden screen does not play. Find out why."
     ],
     "brandColor": "#1ED3A3",
     "logo": "./assets/logo.svg"
