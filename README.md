@@ -1,60 +1,128 @@
-# PandaSuite — AI plugin
+# PandaSuite for AI Agents
 
-Give your AI agent eyes on the app you built in [PandaSuite](https://pandasuite.com).
+Build and edit interactive experiences in [PandaSuite](https://pandasuite.com) by asking your AI agent, from a museum guide to a sales presentation.
 
-PandaSuite is a no-code studio for interactive apps, where rich behavior is *composed* from simple pieces rather than dropped in as one big widget. This plugin lets an agent read a Studio project and talk about it the way you do — in screens, elements, and interactions, not data types or tool names.
+PandaSuite is software for building custom interactive apps and experiences, from museum exhibits to trade show presentations, and delivering them on the web, mobile and kiosks, even offline. Think of it as a creative construction set. This plugin connects your agent to your PandaSuite account. The agent combines the same interactive components you use in PandaSuite Studio, right in your projects. What it builds is a regular PandaSuite project: you open it in Studio and rework it by hand.
 
-Ask it to:
+It works in Claude, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, and any assistant that accepts a remote MCP server.
 
-- **Explain a project** — yours, or one a teammate built — screen by screen, in plain language.
-- **Work out why something won't work** — an audio that won't play, a link that doesn't trigger — by reading both the documentation and how your app is actually built.
-- **Show you how to make something** — what's behind a set of tabs, or a parallax — grounded in the docs, not guesswork.
+## What You Can Ask
 
-Reading never changes your project. Editing goes through separate tools; the agent's edits join the project's unsaved draft, like a teammate's, until the draft is saved.
+### Start a Project From Nothing
 
-Works in Claude Code, Codex, Cursor, Antigravity, and Gemini CLI. Sign-in is OAuth in the browser — no API key to paste.
+Describe what you need. The agent creates the project, blank or from a [PandaSuite template](https://pandasuite.com/templates/), sized for a phone, a tablet or a desktop screen, then builds it with you screen by screen.
+
+- "Create a visitor guide for our museum, for phones: a home screen, one screen per room, and a map that opens each room."
+- "Start from a template and make a touchscreen for our trade show stand: a video that loops until someone taps, then a screen for each of our three machines."
+- "Build a product catalog for our sales team on a tablet: a list of products, and a detail screen for each."
+
+### Work on a Project You Already Have
+
+Name the project or paste its Studio or dashboard link.
+
+- "Explain how the home screen of my kiosk works, button by button."
+- "Add Spanish to my visitor guide and translate the texts."
+- "Add a countdown to the classroom game: when time is up, go to the score screen."
+- "Add these ten products to the catalog, with their photos."
+- "The audio on the garden screen does not play. Find out why."
+- "How do I make a parallax? Do it on my home screen."
+
+### What the Agent Works With
+
+The agent creates screens, texts, shapes, images, video and audio, and the components of the PandaSuite catalog, including those with no visual form such as a timer, a condition or a data source. It sets what happens on a tap, creates the states of a button or a gallery, and binds a list to a Datastore, an Airtable base or an API. It adds languages and fonts, and imports media from a file you attach or a public link.
+
+These are examples. The agent reads the catalog of components from PandaSuite itself, so what it can use follows the catalog as it grows.
+
+When you ask how to do something, the agent searches the [PandaSuite documentation](https://docs.pandasuite.com), cites the page it used, and applies the answer in your project. When a screen does not behave as you expected, it plays the screen the way your users see it to look for the cause.
+
+## You Stay in Control
+
+You choose what the agent can reach. At sign-in, PandaSuite shows the access requested for your projects, publications, apps and account. You can lower each one to read-only or to none, and revoke the connection at any time. See [Manage connected apps](https://docs.pandasuite.com/account/security/connected-apps/).
+
+Reading a project changes nothing. Changes go to the project's unsaved draft, as a teammate's would. They stay in the draft until they are saved: ask the agent to save, or discard the draft to return to the last saved state. A save covers the whole draft of the project, your teammates' unsaved edits included.
+
+In an assistant that displays apps beside the conversation, PandaSuite Studio opens on your project. You watch the changes arrive as the agent makes them, then save them or discard them from Studio. Opening it changes nothing in the project.
+
+Once saved, preview the project on any device with its link or the PandaSuite Viewer app, on the phone, the tablet or the touchscreen it is made for. A published app keeps its version until it is published again.
 
 ## Install
 
-**Claude Code**
-- `/plugin marketplace add pandasuite/ai-plugin`, then `/plugin install pandasuite@pandasuite`.
-- Local (dev): `claude --plugin-dir /path/to/ai-plugin` (the cloned repo).
+You need a PandaSuite account. Sign-in happens in the browser the first time the agent uses PandaSuite: there is no API key to paste.
 
-**Gemini CLI**
-- `gemini extensions install https://github.com/pandasuite/ai-plugin`
-- Note: Gemini CLI is being folded into Antigravity; consumer access (free and AI Pro/Ultra) ends June 18, 2026 (enterprise licenses keep it). New users → use Antigravity below.
+### Claude
 
-**Antigravity**
-- CLI: `agy plugin install https://github.com/pandasuite/ai-plugin` — installs the skills and the MCP together.
-- IDE: add the plugin from the **Customizations** page.
-- Antigravity loads the MCP from `mcp_config.json`, not `mcp.json`.
-- Sign in: open `/plugin`, expand **pandasuite** under Installed, and choose **Sign in**.
+On a paid plan, open Customize, then Plugins, choose Add marketplace and enter `pandasuite/ai-plugin`. On any plan, you can instead add `https://mcp.pandasuite.com/mcp` as a custom connector in Settings, Connectors.
 
-**Codex**
-- `codex plugin marketplace add pandasuite/ai-plugin`, then `codex plugin add pandasuite@pandasuite` (or run `codex` and use `/plugins`).
-- Sign in: `codex mcp login pandasuite` — opens the browser for OAuth. Check it with `codex mcp get pandasuite`.
-- Codex installs `codex/`, a copy of this plugin in Codex's native format, generated by `npm run codex:sync`: edit the files at the root, never under `codex/`.
+### Claude Code
 
-**Cursor**
-- Install from this repo via Cursor's plugin settings (ships `.cursor-plugin/plugin.json`).
+`/plugin marketplace add pandasuite/ai-plugin`, then `/plugin install pandasuite@pandasuite`.
 
-**Any Agent Plugins client** (VS Code / GitHub Copilot, Kiro, …)
-- This repo is a conformant [Agent Plugins 1.0.0](https://agent-plugins.org) package — `plugin.json` and `mcp.json` at the root, skills under `skills/` — so any client implementing the standard can install it straight from the Git URL `https://github.com/pandasuite/ai-plugin`.
+### Codex
 
-## What's inside
+`codex plugin marketplace add pandasuite/ai-plugin`, then `codex plugin add pandasuite@pandasuite`, or run `codex` and use `/plugins`. Sign in with `codex mcp login pandasuite`, and check the connection with `codex mcp get pandasuite`.
 
-One MCP connects the agent to your project; four skills teach it to use that connection well.
+### Antigravity
 
-- **getting-started** — how to connect and read a project: what reads and writes are, and the connect → open → explore flow.
-- **understanding-projects** — how to read a project the way Studio shows it: screens, foreground and background layers, and the real meaning behind technical names (the thing called a "button" is often a Multi-state; a "list" is a layout box).
-- **docs-how-to** — how to answer how-to and troubleshooting questions from the documentation and your own project together, and cite its sources.
-- **runtime-viewer-inspection** — the escalation when what's configured doesn't explain what the app actually does: play it with `view`, then the live viewer if needed, one action at a time, and pin down the discrepancy.
+From the CLI, `agy plugin install https://github.com/pandasuite/ai-plugin` installs the skills and the MCP server together. In the IDE, add the plugin from the Customizations page. To sign in, open `/plugin`, expand pandasuite under Installed, and choose Sign in.
 
-The connection is the **PandaSuite MCP** (`https://mcp.pandasuite.com/mcp`) — one Studio project at a time. It discovers what a project contains from the live catalog, not a frozen list, so it stays accurate as PandaSuite evolves.
+### Gemini CLI
 
-## Use the skills in your own agent
+`gemini extensions install https://github.com/pandasuite/ai-plugin`
 
-The skills also ship as a data package, so you can drop them into your own AI SDK agent (e.g. the Claude Agent SDK) without installing the full plugin.
+### Cursor
+
+Install from this repository in Cursor's plugin settings.
+
+### Any Agent Plugins Client
+
+This repository is an [Agent Plugins 1.0.0](https://agent-plugins.org) package, with `plugin.json` and `mcp.json` at the root and the skills under `skills/`. A client that implements the standard installs it from the Git URL `https://github.com/pandasuite/ai-plugin`.
+
+### Any Other Assistant
+
+Add `https://mcp.pandasuite.com/mcp` as a remote MCP server, or custom connector, and sign in when the assistant asks.
+
+## What the Plugin Runs, Sends and Fetches
+
+The plugin holds four skills and the address of one MCP server. The skills are Markdown instructions for the agent: no script, no hook, nothing that runs on your computer.
+
+The MCP server is remote, at `https://mcp.pandasuite.com/mcp`, and your assistant talks to it over HTTPS. One exception: Gemini CLI reaches it through `mcp-remote`, a small bridge that the extension downloads from npm and runs locally with `npx`.
+
+PandaSuite receives what the agent sends to its tools: what it asks to read or change in your projects, its searches in the documentation and on pandasuite.com, and the files you ask it to add. It does not receive the rest of your conversation.
+
+On its side, the server reads and writes the projects of your PandaSuite account, within the access you granted. It fetches a file from a public link when you ask the agent to import one.
+
+To improve the service, we measure how your assistant uses PandaSuite: the tools it calls, what it asks them, whether they succeed and how long they take. This measurement is linked to your account. When the agent could not do something you asked, it can offer to send a short report to the PandaSuite team; the report is sent only if you agree. The [privacy policy](https://pandasuite.com/privacy) has the details.
+
+## Troubleshooting
+
+**The agent answers that PandaSuite is open by invitation only.** Access to the MCP server opens account by account. [Sign in and apply](https://pandasuite.com/dashboard/survey/mcp-beta) from your PandaSuite account; once your account is invited, the same connection works.
+
+**The sign-in page says "This authorization request is no longer valid."** Start the connection again from your assistant.
+
+**The agent reads a project but is refused when it edits.** The connection has read-only access to projects, or your account may not edit that project. To grant more, connect the assistant again and choose the access on the sign-in page, then revoke the previous connection under Account, Security, Connected Apps.
+
+**The agent does not find your project.** Paste the project's link from the dashboard or from Studio, or give its exact name.
+
+**The agent answers that the action needs another plan.** Some actions follow your PandaSuite plan, as they do in Studio: duplicating a project or adding a font, for example.
+
+**The changes do not show in PandaSuite Studio.** They are in the draft until a save. After a save, reopen the project in Studio.
+
+**The agent is not signed in.** In Codex, run `codex mcp login pandasuite`. In Antigravity, open `/plugin` and choose Sign in under pandasuite. Elsewhere, remove the connection and add it again.
+
+For anything else, write to the PandaSuite team through [Product Support](https://pandasuite.com/dashboard/product-support). A person answers, in English or in French. [Support and bug report](https://docs.pandasuite.com/account/support/support-and-bug-report/) explains how to describe a problem so that we can reproduce it.
+
+## What's Inside
+
+One MCP server connects the agent to your account, and four skills teach it to use that connection well.
+
+- `getting-started`: how to find and open a project, and how reading, editing and saving differ.
+- `understanding-projects`: how to read a project the way Studio shows it, in screens, layers and interactions, and how to translate technical names into the ones you see in Studio.
+- `docs-how-to`: how to answer a how-to or troubleshooting question from the documentation and from your own project together, and cite its sources.
+- `runtime-viewer-inspection`: what to do when a project does not behave as it is configured: play it, then inspect the live viewer one action at a time.
+
+## Use the Skills in Your Own Agent
+
+The skills also ship as a data package, for an agent built with an AI SDK that does not install plugins.
 
 ```sh
 npm install @pandasuite/skills
@@ -68,8 +136,12 @@ const gettingStarted = skills.find((s) => s.name === "getting-started");
 console.log(gettingStarted?.body); // the SKILL.md markdown, ready to inject
 ```
 
-Each entry comes from a `SKILL.md`: its `name`, `description`, the markdown `body`, and any companion `files` (relative path → contents). Tool names in the bodies are harness-neutral (no `mcp__` prefix), so they work as-is in an AI SDK runtime.
+Each entry comes from a `SKILL.md`: its `name`, its `description`, the Markdown `body`, and any companion `files` (relative path to contents). Tool names in the bodies carry no client prefix, so they work as they are in an AI SDK runtime.
+
+## Contributing
+
+Edit the files at the root. `codex/` is a copy of the plugin in Codex's format, generated by `npm run codex:sync`, and `npm test` validates the manifests. To try a local copy in Claude Code, run `claude --plugin-dir /path/to/ai-plugin`.
 
 ## Legal
 
-[Privacy Policy](https://www.iubenda.com/privacy-policy/47093119) · [Terms](https://www.iubenda.com/terms-and-conditions/47093119) · [Cookie Policy](https://www.iubenda.com/privacy-policy/47093119/cookie-policy)
+[Privacy Policy](https://pandasuite.com/privacy) · [Terms](https://pandasuite.com/terms) · MIT license for the contents of this repository.
