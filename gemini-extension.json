@@ -1,6 +1,6 @@
 {
   "name": "pandasuite",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Build and edit interactive experiences in PandaSuite by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
   "mcpServers": {
     "pandasuite": {
