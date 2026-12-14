@@ -91,7 +91,7 @@ PandaSuite receives what the agent sends to its tools: what it asks to read or c
 
 On its side, the server reads and writes the projects of your PandaSuite account, within the access you granted. It fetches a file from a public link when you ask the agent to import one.
 
-To improve the service, we measure how your assistant uses PandaSuite: the tools it calls, what it asks them, whether they succeed and how long they take. This measurement is linked to your account. When the agent could not do something you asked, it can offer to send a short report to the PandaSuite team; the report is sent only if you agree. The [privacy policy](https://pandasuite.com/privacy) has the details.
+To improve the service, we measure how your assistant uses PandaSuite: the tools it calls, what it asks them, whether they succeed and how long they take. This measurement is linked to your account. When the agent could not do something you asked, it can offer to send a short report to the PandaSuite team; we ask it to send the report only if you agree. The [privacy policy](https://pandasuite.com/privacy) has the details.
 
 ## Troubleshooting
 

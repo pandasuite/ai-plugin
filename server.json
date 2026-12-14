@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pandasuite/studio",
+  "title": "PandaSuite",
+  "description": "Build, read, and edit interactive experiences in PandaSuite Studio, and search its documentation.",
+  "version": "0.6.0",
+  "websiteUrl": "https://pandasuite.com",
+  "repository": {
+    "url": "https://github.com/pandasuite/ai-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.pandasuite.com/mcp"
+    }
+  ]
+}

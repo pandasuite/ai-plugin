@@ -7,7 +7,9 @@ const VERSIONED_MANIFESTS = [
   "plugin.json",
   ".claude-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
+  ".antigravity-plugin/plugin.json",
   "gemini-extension.json",
+  "server.json",
 ];
 
 const version = process.argv[2];
