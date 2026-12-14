@@ -29,6 +29,7 @@
           "Write"
         ],
         "websiteURL": "https://pandasuite.com",
+        "supportURL": "https://docs.pandasuite.com/account/support/support-and-bug-report/",
         "privacyPolicyURL": "https://pandasuite.com/privacy",
         "termsOfServiceURL": "https://pandasuite.com/terms",
         "defaultPrompt": [
@@ -36,8 +37,9 @@
           "Add Spanish to my visitor guide and translate the texts.",
           "The audio on the garden screen does not play. Find out why."
         ],
-        "brandColor": "#1ED3A3",
-        "logo": "./assets/logo.svg"
+        "brandColor": "#1BC99B",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
       }
     }
   }

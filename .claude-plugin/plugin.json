@@ -7,6 +7,7 @@
     "url": "https://pandasuite.com"
   },
   "homepage": "https://pandasuite.com",
+  "privacyPolicyUrl": "https://pandasuite.com/privacy",
   "repository": "https://github.com/pandasuite/ai-plugin",
   "license": "MIT",
   "keywords": [

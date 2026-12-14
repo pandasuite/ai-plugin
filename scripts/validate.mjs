@@ -12,6 +12,7 @@ const EXPECTED_FILES = [
   ".claude-plugin/marketplace.json",
   "codex/.codex-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
+  ".antigravity-plugin/plugin.json",
   "gemini-extension.json",
   "GEMINI.md",
   ".agents/plugins/marketplace.json",
@@ -153,6 +154,7 @@ async function validateManifests() {
   const codex = await readJson("codex/.codex-plugin/plugin.json");
   const claude = await readJson(".claude-plugin/plugin.json");
   const cursor = await readJson(".cursor-plugin/plugin.json");
+  const antigravity = await readJson(".antigravity-plugin/plugin.json");
   const gemini = await readJson("gemini-extension.json");
   const pkg = await readJson("package.json");
   const packageLock = await readJson("package-lock.json");
@@ -175,6 +177,7 @@ async function validateManifests() {
     ["codex/.codex-plugin/plugin.json", codex],
     [".claude-plugin/plugin.json", claude],
     [".cursor-plugin/plugin.json", cursor],
+    [".antigravity-plugin/plugin.json", antigravity],
     ["gemini-extension.json", gemini],
   ]) {
     if (!manifest) continue;
