@@ -1,7 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { CODEX_COPIES, CODEX_MANIFEST, codexManifest, serializeManifest } from "./sync-codex.mjs";
-import { CLAUDE_COPIES } from "./sync-claude.mjs";
+import { CLAUDE_COPIES, claudeReadme } from "./sync-claude.mjs";
 
 const ROOT = process.cwd();
 const EXPECTED_FILES = [
@@ -44,6 +44,11 @@ const SPEC_PLUGIN_FIELDS = new Set([
   "keywords",
   "extensions",
 ]);
+
+// Words Claude's plugin directory refuses in a plugin's text: package managers, shell downloads,
+// variables, settings and agent files, and the install commands of the agents.
+const DIRECTORY_REFUSED_TEXT =
+  /\b(npm|npx|pip|brew|curl|wget)\b|\$\{|\$[A-Z_]{3,}|\.mcp\.json|settings\.json|CLAUDE\.md|AGENTS\.md|SessionStart|--allowedTools|`\/plugin |`(codex|gemini|agy|claude) /;
 
 const failures = [];
 
@@ -270,9 +275,19 @@ async function validateCopies(dir, copies, syncScript) {
 // The directory submission is claude/ (scripts/sync-claude.mjs): any other file there would ship with it.
 async function validateClaudePackage() {
   await validateCopies("claude", CLAUDE_COPIES, "claude:sync");
-  const allowed = new Set((await Promise.all(CLAUDE_COPIES.map(filesUnder))).flat());
+  if ((await readText("claude/README.md")) !== claudeReadme(await readText("README.md"))) {
+    fail("claude/README.md: differs from what README.md generates — run npm run claude:sync");
+  }
+  const allowed = new Set([...(await Promise.all(CLAUDE_COPIES.map(filesUnder))).flat(), "README.md"]);
   for (const file of await filesUnder("claude")) {
     if (!allowed.has(file.slice("claude/".length))) fail(`${file}: not a copy of a root file — run npm run claude:sync`);
+  }
+  // The directory refuses a version whose text names a package manager, a command or a settings
+  // file, and stops a later update that does.
+  for (const file of await filesUnder("claude")) {
+    if (!/\.(md|json)$/.test(file)) continue;
+    const found = (await readText(file)).match(DIRECTORY_REFUSED_TEXT);
+    if (found) fail(`${file}: holds "${found[0]}", which Claude's plugin directory refuses`);
   }
 }
 

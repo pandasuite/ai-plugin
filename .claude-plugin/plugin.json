@@ -9,6 +9,7 @@
   },
   "homepage": "https://pandasuite.com",
   "privacyPolicyUrl": "https://pandasuite.com/privacy",
+  "supportUrl": "https://pandasuite.com/dashboard/product-support",
   "icon": "./assets/logo.svg",
   "repository": "https://github.com/pandasuite/ai-plugin",
   "license": "MIT",

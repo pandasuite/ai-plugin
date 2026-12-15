@@ -69,6 +69,8 @@ From the CLI, `agy plugin install https://github.com/pandasuite/ai-plugin` insta
 
 `gemini extensions install https://github.com/pandasuite/ai-plugin`
 
+Gemini CLI reaches the MCP server through `mcp-remote`, a small bridge that the extension downloads from npm and runs locally with `npx`.
+
 ### Cursor
 
 Install from this repository in Cursor's plugin settings.
@@ -83,9 +85,9 @@ Add `https://mcp.pandasuite.com/mcp` as a remote MCP server, or custom connector
 
 ## What the Plugin Runs, Sends and Fetches
 
-The plugin holds four skills and the address of one MCP server. The skills are Markdown instructions for the agent: no script, no hook, nothing that runs on your computer.
+The plugin holds four skills and the address of one MCP server. The skills are Markdown instructions for the agent, and nothing in the plugin runs on your computer.
 
-The MCP server is remote, at `https://mcp.pandasuite.com/mcp`, and your assistant talks to it over HTTPS. One exception: Gemini CLI reaches it through `mcp-remote`, a small bridge that the extension downloads from npm and runs locally with `npx`.
+The MCP server is remote, at `https://mcp.pandasuite.com/mcp`, and your assistant talks to it over HTTPS.
 
 PandaSuite receives what the agent sends to its tools: what it asks to read or change in your projects, its searches in the documentation and on pandasuite.com, and the files you ask it to add. It does not receive the rest of your conversation.
 
