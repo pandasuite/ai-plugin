@@ -1,7 +1,7 @@
 {
   "name": "pandasuite",
   "displayName": "PandaSuite",
-  "description": "Build and edit interactive experiences by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
+  "description": "Build and edit interactive experiences by asking, from a museum guide to a sales presentation.",
   "version": "0.6.1",
   "author": {
     "name": "PandaSuite",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://pandasuite.com",
   "privacyPolicyUrl": "https://pandasuite.com/privacy",
+  "supportUrl": "https://pandasuite.com/dashboard/product-support",
   "icon": "./assets/logo.svg",
   "repository": "https://github.com/pandasuite/ai-plugin",
   "license": "MIT",
