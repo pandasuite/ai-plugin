@@ -1,7 +1,7 @@
 {
   "name": "pandasuite",
   "displayName": "PandaSuite",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Build and edit interactive experiences by asking, from a museum guide to a sales presentation.",
   "author": {
     "name": "PandaSuite"
