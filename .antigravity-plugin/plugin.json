@@ -3,6 +3,19 @@
   "displayName": "PandaSuite",
   "version": "0.6.2",
   "description": "Build and edit interactive experiences by asking, from a museum guide to a sales presentation.",
+  "author": {
+    "name": "PandaSuite",
+    "url": "https://pandasuite.com"
+  },
+  "homepage": "https://pandasuite.com",
+  "repository": "https://github.com/pandasuite/ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pandasuite",
+    "studio",
+    "interactive",
+    "mcp"
+  ],
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Create a visitor guide for our museum, for phones: a home screen, one screen per room, and a map that opens each room.",
