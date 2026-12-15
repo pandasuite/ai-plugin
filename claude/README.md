@@ -4,8 +4,6 @@ Build and edit interactive experiences in [PandaSuite](https://pandasuite.com) b
 
 PandaSuite is software for building custom interactive apps and experiences, from museum exhibits to trade show presentations, and delivering them on the web, mobile and kiosks, even offline. Think of it as a creative construction set. This plugin connects your agent to your PandaSuite account. The agent combines the same interactive components you use in PandaSuite Studio, right in your projects. What it builds is a regular PandaSuite project: you open it in Studio and rework it by hand.
 
-It works in Claude, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, and any assistant that accepts a remote MCP server.
-
 ## What You Can Ask
 
 ### Start a Project From Nothing
@@ -35,25 +33,29 @@ These are examples. The agent reads the catalog of components from PandaSuite it
 
 When you ask how to do something, the agent searches the [PandaSuite documentation](https://docs.pandasuite.com), cites the page it used, and applies the answer in your project. When a screen does not behave as you expected, it plays the screen the way your users see it to look for the cause.
 
-## You Stay in Control
+## What the Agent Can Change
+
+The agent reads your projects, apps and account details, and it writes to your projects.
+
+Edits inside a project go to its draft, as a teammate's would. In an assistant that displays apps beside the conversation, PandaSuite Studio opens on your project and shows the edits as they arrive. A save, yours in Studio or the agent's, commits the whole draft, your teammates' unsaved edits included. Discarding the draft deletes every unsaved edit, your teammates' included. Once saved, preview the project on any device with its link or the PandaSuite Viewer app, on the phone, the tablet or the touchscreen it is made for.
+
+Some changes apply at once, outside the draft:
+
+- creating, duplicating, renaming or archiving a project;
+- uploading a file or a font;
+- creating, renaming, editing or deleting a Datastore. When a live app uses a Datastore, edits to its data are staged and reach the app only once they are published. Deleting a Datastore is not staged.
+
+To find the cause of a bug, the agent can play a project as your users would, which runs the project's own actions and web service calls. With your agreement, it can send the PandaSuite team a short report on what it could not do.
 
 You choose what the agent can reach. At sign-in, PandaSuite shows the access requested for your projects, publications, apps and account. You can lower each one to read-only or to none, and revoke the connection at any time. See [Manage connected apps](https://docs.pandasuite.com/account/security/connected-apps/).
 
-Reading a project changes nothing. Changes go to the project's unsaved draft, as a teammate's would. They stay in the draft until they are saved: ask the agent to save, or discard the draft to return to the last saved state. A save covers the whole draft of the project, your teammates' unsaved edits included.
+## What the Plugin Sends and Fetches
 
-In an assistant that displays apps beside the conversation, PandaSuite Studio opens on your project. You watch the changes arrive as the agent makes them, then save them or discard them from Studio. Opening it changes nothing in the project.
+The plugin contains text only: four skills, which are instructions for the agent, and the address of one remote MCP server, `https://mcp.pandasuite.com/mcp`, that your assistant talks to over HTTPS.
 
-Once saved, preview the project on any device with its link or the PandaSuite Viewer app, on the phone, the tablet or the touchscreen it is made for. A published app keeps its version until it is published again.
+PandaSuite receives what the agent sends to that server's tools: what it asks to read or change in your projects, its searches in the documentation and on pandasuite.com, the files you ask it to add, and a one-line status at the end of a turn, shown in Studio to the people on the project. It does not receive the rest of your conversation.
 
-## What the Plugin Runs, Sends and Fetches
-
-The plugin holds four skills and the address of one MCP server. The skills are Markdown instructions for the agent, and nothing in the plugin runs on your computer.
-
-The MCP server is remote, at `https://mcp.pandasuite.com/mcp`, and your assistant talks to it over HTTPS.
-
-PandaSuite receives what the agent sends to its tools: what it asks to read or change in your projects, its searches in the documentation and on pandasuite.com, and the files you ask it to add. It does not receive the rest of your conversation.
-
-On its side, the server reads and writes the projects of your PandaSuite account, within the access you granted. It fetches a file from a public link when you ask the agent to import one.
+On its side, the server reads and writes the projects of your PandaSuite account, within the access you granted. It fetches a file from a public link when you ask the agent to import one, and the manifest of an online HTML component from that component's address when the agent refreshes it.
 
 To improve the service, we measure how your assistant uses PandaSuite: the tools it calls, what it asks them, whether they succeed and how long they take. This measurement is linked to your account. When the agent could not do something you asked, it can offer to send a short report to the PandaSuite team; we ask it to send the report only if you agree. The [privacy policy](https://pandasuite.com/privacy) has the details.
 

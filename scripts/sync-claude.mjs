@@ -12,8 +12,8 @@ export const CLAUDE_COPIES = [".claude-plugin/plugin.json", ".mcp.json", "assets
 // that hold none.
 export const CLAUDE_README_SECTIONS = [
   "What You Can Ask",
-  "You Stay in Control",
-  "What the Plugin Runs, Sends and Fetches",
+  "What the Agent Can Change",
+  "What the Plugin Sends and Fetches",
   "What's Inside",
   "Legal",
 ];
@@ -23,6 +23,10 @@ export function claudeReadme(readme) {
   const kept = sections.filter((section) =>
     CLAUDE_README_SECTIONS.includes(section.slice(3, section.indexOf("\n")).trim()),
   );
+  // A renamed section would drop silently from the listing's description.
+  if (kept.length !== CLAUDE_README_SECTIONS.length) {
+    throw new Error(`README.md lacks a section of CLAUDE_README_SECTIONS: ${CLAUDE_README_SECTIONS.join(", ")}`);
+  }
   return `${[intro, ...kept].join("").trimEnd()}\n`;
 }
 
