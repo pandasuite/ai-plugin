@@ -1,6 +1,6 @@
 ---
 name: runtime-viewer-inspection
-description: Use when a published PandaSuite viewer behaves differently from what Studio says it should — a suspected bug, or a tap, navigation, timer, or binding that fires wrong or not at all — and neither reading the project (getting-started) nor playing it with the `view` tool has explained why. It's the escalation after Studio and `view`, not a first look: how to build something, whether it's supported, or how a layout is designed stay in Studio and the docs (docs-how-to).
+description: Use when a published PandaSuite viewer behaves differently from what Studio says it should — a suspected bug, or a tap, navigation, timer, or binding that fires wrong or not at all — and neither reading the project (getting-started) nor playing it with the `view` tool has explained why. It's the escalation after Studio and `view`, not a first look. How to build something, whether it's supported, or how a layout is designed stay in Studio and the docs (docs-how-to).
 ---
 
 # Inspecting a published viewer at runtime

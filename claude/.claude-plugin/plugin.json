@@ -1,0 +1,20 @@
+{
+  "name": "pandasuite",
+  "description": "Build and edit interactive experiences in PandaSuite by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
+  "version": "0.6.1",
+  "author": {
+    "name": "PandaSuite",
+    "url": "https://pandasuite.com"
+  },
+  "homepage": "https://pandasuite.com",
+  "privacyPolicyUrl": "https://pandasuite.com/privacy",
+  "icon": "./assets/logo.svg",
+  "repository": "https://github.com/pandasuite/ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pandasuite",
+    "studio",
+    "interactive",
+    "mcp"
+  ]
+}
