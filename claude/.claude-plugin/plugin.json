@@ -1,6 +1,7 @@
 {
   "name": "pandasuite",
-  "description": "Build and edit interactive experiences in PandaSuite by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
+  "displayName": "PandaSuite",
+  "description": "Build and edit interactive experiences by asking, from a museum guide to a sales presentation. Changes stay in a draft until you decide to save.",
   "version": "0.6.1",
   "author": {
     "name": "PandaSuite",
