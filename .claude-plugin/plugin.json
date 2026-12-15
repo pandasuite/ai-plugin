@@ -8,6 +8,7 @@
   },
   "homepage": "https://pandasuite.com",
   "privacyPolicyUrl": "https://pandasuite.com/privacy",
+  "icon": "./assets/logo.svg",
   "repository": "https://github.com/pandasuite/ai-plugin",
   "license": "MIT",
   "keywords": [

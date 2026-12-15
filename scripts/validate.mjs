@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { CODEX_COPIES, CODEX_MANIFEST, codexManifest, serializeManifest } from "./sync-codex.mjs";
+import { CLAUDE_COPIES } from "./sync-claude.mjs";
 
 const ROOT = process.cwd();
 const EXPECTED_FILES = [
@@ -134,6 +135,10 @@ async function validateSkillFrontmatter() {
         fail(`${file}: frontmatter missing ${key}`);
       }
     }
+    // Unquoted, YAML takes ": " for a key inside the value and cuts the description there.
+    if (values.description?.includes(": ")) {
+      fail(`${file}: description holds ": ", which YAML readers cut the value at — reword it`);
+    }
   }
 }
 
@@ -248,6 +253,29 @@ async function filesUnder(relativePath) {
   return files.sort();
 }
 
+// Each source of `copies` must sit unchanged under `dir`.
+async function validateCopies(dir, copies, syncScript) {
+  for (const source of copies) {
+    const expected = await filesUnder(source);
+    const copied = (await filesUnder(`${dir}/${source}`)).map((file) => file.slice(dir.length + 1));
+    const drifted =
+      expected.join("\n") !== copied.join("\n") ||
+      (await Promise.all(
+        expected.map(async (file) => (await readText(file)) !== (await readText(`${dir}/${file}`))),
+      )).some(Boolean);
+    if (drifted) fail(`${dir}/${source}: differs from ${source} — run npm run ${syncScript}`);
+  }
+}
+
+// The directory submission is claude/ (scripts/sync-claude.mjs): any other file there would ship with it.
+async function validateClaudePackage() {
+  await validateCopies("claude", CLAUDE_COPIES, "claude:sync");
+  const allowed = new Set((await Promise.all(CLAUDE_COPIES.map(filesUnder))).flat());
+  for (const file of await filesUnder("claude")) {
+    if (!allowed.has(file.slice("claude/".length))) fail(`${file}: not a copy of a root file — run npm run claude:sync`);
+  }
+}
+
 // Codex installs codex/ in its native format (scripts/sync-codex.mjs).
 async function validateCodexPackage() {
   if (await pathExists("codex/plugin.json")) {
@@ -255,16 +283,7 @@ async function validateCodexPackage() {
       "codex/plugin.json: must not exist — Codex would load codex/ as an Agent Plugin, whose MCP tools are hidden past a 64 KB budget",
     );
   }
-  for (const source of CODEX_COPIES) {
-    const expected = await filesUnder(source);
-    const copies = (await filesUnder(`codex/${source}`)).map((file) => file.slice("codex/".length));
-    const drifted =
-      expected.join("\n") !== copies.join("\n") ||
-      (await Promise.all(
-        expected.map(async (file) => (await readText(file)) !== (await readText(`codex/${file}`))),
-      )).some(Boolean);
-    if (drifted) fail(`codex/${source}: differs from ${source} — run npm run codex:sync`);
-  }
+  await validateCopies("codex", CODEX_COPIES, "codex:sync");
   const plugin = await readJson("plugin.json");
   if (
     plugin &&
@@ -282,6 +301,7 @@ await validateSkillFrontmatter();
 await validateNoClientPrefixedTools();
 await validateManifests();
 await validateCodexPackage();
+await validateClaudePackage();
 
 if (failures.length) {
   console.error("Validation failed:");
