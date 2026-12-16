@@ -3,7 +3,7 @@
   "name": "com.pandasuite/studio",
   "title": "PandaSuite",
   "description": "Build, read, and edit interactive experiences in PandaSuite Studio, and search its documentation.",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "websiteUrl": "https://pandasuite.com",
   "repository": {
     "url": "https://github.com/pandasuite/ai-plugin",
