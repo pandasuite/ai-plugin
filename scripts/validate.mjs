@@ -1,6 +1,6 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { CODEX_COPIES, CODEX_MANIFEST, codexManifest, serializeManifest } from "./sync-codex.mjs";
+import { CODEX_COPIES, CODEX_MANIFEST, CODEX_MCP, codexManifest, codexMcp, serializeManifest } from "./sync-codex.mjs";
 import { CLAUDE_COPIES, claudeReadme } from "./sync-claude.mjs";
 
 const ROOT = process.cwd();
@@ -306,6 +306,15 @@ async function validateCodexPackage() {
       (await readText(CODEX_MANIFEST)) !== serializeManifest(codexManifest(plugin)))
   ) {
     fail(`${CODEX_MANIFEST}: differs from what plugin.json generates — run npm run codex:sync`);
+  }
+  const dotMcp = await readJson(".mcp.json");
+  const mcp = await readJson("mcp.json");
+  if (
+    dotMcp &&
+    mcp &&
+    (!(await pathExists(CODEX_MCP)) || (await readText(CODEX_MCP)) !== serializeManifest(codexMcp(dotMcp, mcp)))
+  ) {
+    fail(`${CODEX_MCP}: differs from what .mcp.json and mcp.json generate — run npm run codex:sync`);
   }
 }
 

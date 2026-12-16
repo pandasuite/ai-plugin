@@ -40,6 +40,7 @@
     "build": "node scripts/generate-skills.mjs",
     "claude:sync": "node scripts/sync-claude.mjs",
     "codex:sync": "node scripts/sync-codex.mjs",
+    "openai:pack": "npm test && node scripts/pack-openai.mjs",
     "prepublishOnly": "npm run build && npm test",
     "release": "release-it",
     "test": "node scripts/validate.mjs",
