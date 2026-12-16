@@ -3,19 +3,7 @@
   "mcpServers": {
     "pandasuite": {
       "type": "streamable-http",
-      "url": "https://mcp.pandasuite.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://pandasuite.com/oauth/authorize",
-            "tokenUrl": "https://pandasuite.com/oauth/token",
-            "client": {
-              "mode": "cimd"
-            }
-          }
-        }
-      }
+      "url": "https://mcp.pandasuite.com/mcp"
     }
   }
 }

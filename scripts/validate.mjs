@@ -1,6 +1,6 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { CODEX_COPIES, CODEX_MANIFEST, codexManifest, serializeManifest } from "./sync-codex.mjs";
+import { CODEX_COPIES, CODEX_MANIFEST, CODEX_MCP, codexManifest, codexMcp, serializeManifest } from "./sync-codex.mjs";
 import { CLAUDE_COPIES, claudeReadme } from "./sync-claude.mjs";
 
 const ROOT = process.cwd();
@@ -44,6 +44,13 @@ const SPEC_PLUGIN_FIELDS = new Set([
   "keywords",
   "extensions",
 ]);
+// mcp.json is closed too, down to each server: a host that checks it drops the server.
+const SPEC_MCP_FIELDS = new Set(["$schema", "mcpServers"]);
+const SPEC_MCP_SERVER_FIELDS = {
+  stdio: new Set(["type", "command", "args", "env", "cwd"]),
+  "streamable-http": new Set(["type", "url", "headers"]),
+  sse: new Set(["type", "url", "headers"]),
+};
 
 // Words Claude's plugin directory refuses in a plugin's text: package managers, shell downloads,
 // variables, settings and agent files, and the install commands of the agents.
@@ -216,6 +223,21 @@ async function validateManifests() {
   if (mcp && mcp.$schema !== `${SPEC_SCHEMA}/mcp.schema.json`) {
     fail(`mcp.json: $schema must be ${SPEC_SCHEMA}/mcp.schema.json`);
   }
+  for (const key of Object.keys(mcp ?? {})) {
+    if (!SPEC_MCP_FIELDS.has(key)) fail(`mcp.json: "${key}" is not allowed by the Agent Plugins 1.0.0 closed schema`);
+  }
+  for (const [name, server] of Object.entries(mcp?.mcpServers ?? {})) {
+    const fields = SPEC_MCP_SERVER_FIELDS[server?.type];
+    if (!fields) {
+      fail(`mcp.json: server "${name}" has a type the Agent Plugins 1.0.0 schema does not define`);
+      continue;
+    }
+    for (const key of Object.keys(server)) {
+      if (!fields.has(key)) {
+        fail(`mcp.json: "mcpServers.${name}.${key}" is not allowed by the Agent Plugins 1.0.0 closed schema`);
+      }
+    }
+  }
 
   for (const [file, config, transport] of [
     ["mcp.json", mcp, "streamable-http"],
@@ -306,6 +328,14 @@ async function validateCodexPackage() {
       (await readText(CODEX_MANIFEST)) !== serializeManifest(codexManifest(plugin)))
   ) {
     fail(`${CODEX_MANIFEST}: differs from what plugin.json generates — run npm run codex:sync`);
+  }
+  const dotMcp = await readJson(".mcp.json");
+  if (
+    dotMcp &&
+    plugin &&
+    (!(await pathExists(CODEX_MCP)) || (await readText(CODEX_MCP)) !== serializeManifest(codexMcp(dotMcp, plugin)))
+  ) {
+    fail(`${CODEX_MCP}: differs from what .mcp.json and plugin.json generate — run npm run codex:sync`);
   }
 }
 

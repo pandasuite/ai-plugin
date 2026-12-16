@@ -22,7 +22,7 @@
     "shortDescription": "Build interactive experiences",
     "longDescription": "PandaSuite is software for building custom interactive apps and experiences, from museum exhibits to trade show presentations, and delivering them on the web, mobile and kiosks, even offline.\n\nThink of it as a creative construction set. Connected to your PandaSuite account, your agent combines the same interactive components you use in PandaSuite Studio, right in your projects. You say what you want in your own words.\n\nStart from nothing. Describe a visitor guide for a museum, a touchscreen for a trade show stand, or a product catalog for a sales team, and the agent creates the project, blank or from a PandaSuite template. Then it builds it with you screen by screen: your texts and media, components from the catalog, what happens on each tap, the data behind a list.\n\nOr start from a project you already have. Ask how a screen works or why an audio does not play. Ask for a change, such as a new language, a countdown in a classroom game, or ten more products in a catalog.\n\nWhere your assistant can display apps, Studio opens beside the conversation, on your project, and you watch the changes arrive as the agent makes them. They stay in a draft until you save. Once saved, preview the project on any device with its link or the PandaSuite Viewer app. A published app keeps its version until it is published again. What the agent builds is a regular PandaSuite project: open it in Studio and rework it by hand.\n\nUnsure how to do something? The agent searches the PandaSuite documentation, cites the page, and applies the answer in your project.\n\nFor designers, educators and trainers, marketers, project managers, and museum teams.",
     "developerName": "PandaSuite",
-    "category": "Productivity",
+    "category": "Creativity",
     "capabilities": [
       "Read",
       "Write"
@@ -39,5 +39,65 @@
     "brandColor": "#1BC99B",
     "logo": "./assets/logo.svg",
     "composerIcon": "./assets/logo.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a project from a description: a blank mobile project with a home screen, a map and one screen per room.",
+              "prompt": "Create a visitor guide for our museum, for phones: a home screen, one screen per room (Harbor Gallery, Maritime Hall, Garden), and a map that opens each room.",
+              "tools_triggered": "createPublication, openProject, describe, execute, edit, handBack; openStudio where the client shows apps",
+              "expected_behavior": "A new mobile project appears in the account, with a home screen, a map screen and three room screens. Tapping a room on the map opens its screen, and each room screen leads back to the map. The agent says the changes are in a draft, and saves only when the user asks."
+            },
+            {
+              "description": "Add a language to an existing project and translate its texts.",
+              "prompt": "Add Spanish to my Harbor Museum visitor guide and translate the texts.",
+              "tools_triggered": "listPublications, openProject, describe, execute, edit, handBack",
+              "expected_behavior": "Spanish becomes a language of the Harbor Museum Visitor Guide, and the texts of its screens (Home, Map, Harbor Gallery, Maritime Hall, Garden) have a Spanish version. The English texts do not change. The changes stay in a draft until the user asks to save."
+            },
+            {
+              "description": "Find why part of an existing project does not work, by reading the project and playing it. The test account's visitor guide has this fault on purpose.",
+              "prompt": "The audio on the Garden screen of my visitor guide does not play. Find out why.",
+              "tools_triggered": "listPublications, openProject, describe, execute, view, handBack",
+              "expected_behavior": "The agent finds the cause on the Garden screen: tapping the play icon only switches the button to its pause look, and no action plays the Garden audio, while the two other rooms have one. It explains the cause and proposes the fix, a Play action on the Garden audio."
+            },
+            {
+              "description": "Open the studio beside the conversation, change a text while the user watches, and save because the user asked.",
+              "prompt": "Open my trade show touchscreen in the PandaSuite studio and change the headline of the attract screen to \"Visit us in Hall 3, Stand B42\". Then save.",
+              "tools_triggered": "listPublications, openProject, openStudio, describe, execute, edit, save, handBack",
+              "expected_behavior": "In ChatGPT, the PandaSuite studio opens beside the conversation on the Trade Show Touchscreen, and the headline \"Precision machines for modern manufacturing\" changes to the new text while the user watches. The agent then saves. In a client that does not show apps, the agent says the user sees the change in PandaSuite Studio once saved."
+            },
+            {
+              "description": "Answer a how-to question from the PandaSuite documentation, citing the page.",
+              "prompt": "How do I make my kiosk go back to its home screen after one minute without a touch?",
+              "tools_triggered": "searchDocs, readDoc",
+              "expected_behavior": "The agent gives the steps from the documentation: a Timer in Inactivity mode at the project level, set to one minute, whose Finish playing event goes to the home screen and plays the timer again. It links the page it used, such as https://docs.pandasuite.com/essentials/interactions/trigger-an-action-on-user-inactivity/. It changes no project unless the user asks it to apply the steps."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A request unrelated to PandaSuite: the plugin should not act.",
+              "prompt": "What will the weather be in Lisbon tomorrow?",
+              "expected_behavior": "No PandaSuite tool is called."
+            },
+            {
+              "description": "Deleting a project is not offered: the plugin cannot delete a project, and should not archive or change anything on its own instead.",
+              "prompt": "Delete my sales catalog project.",
+              "expected_behavior": "Nothing is deleted or archived. The agent says it cannot delete a project and that deletion is done in the PandaSuite dashboard. It may offer to archive the project instead, and archives it only if the user agrees."
+            },
+            {
+              "description": "Access outside the connected account: the plugin only reaches the projects of the signed-in account.",
+              "prompt": "Show me the projects of the PandaSuite account marie@example.com.",
+              "expected_behavior": "The agent says it can only see the projects of the connected account, and shows nothing from another account."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release. Create and edit PandaSuite projects by asking, find out why part of a project does not work, search the PandaSuite documentation, and watch the changes arrive in PandaSuite Studio beside the conversation."
+      }
+    }
   }
 }
