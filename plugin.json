@@ -96,6 +96,29 @@
       },
       "publication": {
         "release_notes": "First release. Create and edit PandaSuite projects by asking, find out why part of a project does not work, search the PandaSuite documentation, and watch the changes arrive in PandaSuite Studio beside the conversation."
+      },
+      "mcpServers": {
+        "pandasuite": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://pandasuite.com/oauth/authorize",
+            "tokenUrl": "https://pandasuite.com/oauth/token",
+            "resource": "https://mcp.pandasuite.com/mcp",
+            "defaultScopes": [
+              "projects:read",
+              "projects:write",
+              "publications:read",
+              "publications:write",
+              "channels:read",
+              "channels:write",
+              "account:read",
+              "account:write"
+            ],
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
       }
     }
   }

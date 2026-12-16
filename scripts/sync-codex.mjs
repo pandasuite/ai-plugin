@@ -16,7 +16,7 @@ export const CODEX_MCP = "codex/.mcp.json";
 // the directory's other settings (review, publication) stay under extensions["com.openai"].
 export function codexManifest(root) {
   const { $schema, extensions, ...fields } = root;
-  const { interface: listing, ...openai } = extensions?.["com.openai"] ?? {};
+  const { interface: listing, mcpServers, ...openai } = extensions?.["com.openai"] ?? {};
   return {
     ...fields,
     skills: "./skills/",
@@ -26,12 +26,15 @@ export function codexManifest(root) {
   };
 }
 
-// The native server config is .mcp.json, which spells the transport "http"; OpenAI's directory
-// reads its OAuth settings from each server's extensions, kept in mcp.json.
-export function codexMcp(dotMcp, mcp) {
+// The native server config is .mcp.json, which spells the transport "http". OpenAI's directory
+// reads its OAuth settings from each server's extensions["com.openai"]. The spec's closed schema
+// bars them from mcp.json, so they ride in the root plugin.json under
+// extensions["com.openai"].mcpServers, keyed by server name.
+export function codexMcp(dotMcp, root) {
+  const openaiServers = root.extensions?.["com.openai"]?.mcpServers ?? {};
   const servers = Object.entries(dotMcp.mcpServers).map(([name, server]) => {
-    const extensions = mcp.mcpServers?.[name]?.extensions;
-    return [name, extensions ? { ...server, extensions } : server];
+    const openai = openaiServers[name];
+    return [name, openai ? { ...server, extensions: { "com.openai": openai } } : server];
   });
   return { mcpServers: Object.fromEntries(servers) };
 }
@@ -45,12 +48,13 @@ export async function syncCodex() {
     await rm(`codex/${source}`, { recursive: true, force: true });
     await cp(source, `codex/${source}`, { recursive: true });
   }
-  await writeFile(CODEX_MCP, serializeManifest(codexMcp(await readJson(".mcp.json"), await readJson("mcp.json"))));
+  const root = await readJson("plugin.json");
+  await writeFile(CODEX_MCP, serializeManifest(codexMcp(await readJson(".mcp.json"), root)));
   await mkdir("codex/.codex-plugin", { recursive: true });
-  await writeFile(CODEX_MANIFEST, serializeManifest(codexManifest(await readJson("plugin.json"))));
+  await writeFile(CODEX_MANIFEST, serializeManifest(codexManifest(root)));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await syncCodex();
-  console.log("Synchronized codex/ with the root plugin.json, .mcp.json and mcp.json, logo and skills");
+  console.log("Synchronized codex/ with the root plugin.json and .mcp.json, logo and skills");
 }

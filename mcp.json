@@ -3,30 +3,7 @@
   "mcpServers": {
     "pandasuite": {
       "type": "streamable-http",
-      "url": "https://mcp.pandasuite.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://pandasuite.com/oauth/authorize",
-            "tokenUrl": "https://pandasuite.com/oauth/token",
-            "resource": "https://mcp.pandasuite.com/mcp",
-            "defaultScopes": [
-              "projects:read",
-              "projects:write",
-              "publications:read",
-              "publications:write",
-              "channels:read",
-              "channels:write",
-              "account:read",
-              "account:write"
-            ],
-            "client": {
-              "mode": "cimd"
-            }
-          }
-        }
-      }
+      "url": "https://mcp.pandasuite.com/mcp"
     }
   }
 }
